@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tic Tac Toe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- Layered realistic background -->
+  <div class="bg-base"></div>
+  <div class="bg-light-left"></div>
+  <div class="bg-light-right"></div>
+  <div class="bg-vignette"></div>
+  <canvas id="dustCanvas"></canvas>
+  <div class="floating-emojis" id="floatingEmojis"></div>
+
+  <!-- ═══════════════════════════
+       SETUP — STEP 1 (Player 1)
+  ═══════════════════════════ -->
+  <div class="page active" id="page1">
+    <div class="page-inner">
+      <div class="game-logo">
+        <span class="logo-tic">TIC</span>
+        <span class="logo-tac">TAC</span>
+        <span class="logo-toe">TOE</span>
+      </div>
+      <p class="step-hint">Step 1 of 2 — Player 1</p>
+
+      <div class="player-setup-card card-gold">
+        <div class="card-top-stripe stripe-gold"></div>
+        <div class="player-badge badge-gold">⚡ PLAYER 1 · X</div>
+
+        <div class="photo-zone" id="photoZone1">
+          <div class="photo-circle circle-gold" id="circle1" onclick="document.getElementById('file1').click()">
+            <img id="photo1" src="https://api.dicebear.com/8.x/adventurer/svg?seed=warrior" alt="P1"/>
+            <div class="photo-overlay">
+              <span>📷</span>
+              <span>Upload Photo</span>
+            </div>
+          </div>
+          <input type="file" id="file1" accept="image/*" style="display:none"/>
+          <div class="photo-actions">
+            <button class="btn-upload btn-upload-gold" onclick="document.getElementById('file1').click()">
+              📷 Upload Photo
+            </button>
+            <button class="btn-use-avatar" id="skipP1">Use Avatar</button>
+          </div>
+          <div class="photo-status" id="status1">Tap the circle or button to upload</div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label label-gold">Your Name</label>
+          <input class="field-input" id="name1" type="text" placeholder="e.g. Alex" maxlength="14"/>
+        </div>
+      </div>
+
+      <button class="btn-primary" id="btnP1Next">Continue →</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════
+       SETUP — STEP 2 (Player 2)
+  ═══════════════════════════ -->
+  <div class="page" id="page2">
+    <div class="page-inner">
+      <div class="game-logo">
+        <span class="logo-tic">TIC</span>
+        <span class="logo-tac">TAC</span>
+        <span class="logo-toe">TOE</span>
+      </div>
+      <p class="step-hint">Step 2 of 2 — Player 2</p>
+
+      <div class="player-setup-card card-blue">
+        <div class="card-top-stripe stripe-blue"></div>
+        <div class="player-badge badge-blue">◎ PLAYER 2 · O</div>
+
+        <div class="photo-zone" id="photoZone2">
+          <div class="photo-circle circle-blue" id="circle2" onclick="document.getElementById('file2').click()">
+            <img id="photo2" src="https://api.dicebear.com/8.x/adventurer/svg?seed=ocean" alt="P2"/>
+            <div class="photo-overlay">
+              <span>📷</span>
+              <span>Upload Photo</span>
+            </div>
+          </div>
+          <input type="file" id="file2" accept="image/*" style="display:none"/>
+          <div class="photo-actions">
+            <button class="btn-upload btn-upload-blue" onclick="document.getElementById('file2').click()">
+              📷 Upload Photo
+            </button>
+            <button class="btn-use-avatar" id="skipP2">Use Avatar</button>
+          </div>
+          <div class="photo-status" id="status2">Tap the circle or button to upload</div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label label-blue">Your Name</label>
+          <input class="field-input" id="name2" type="text" placeholder="e.g. Jordan" maxlength="14"/>
+        </div>
+      </div>
+
+      <div class="double-btn-row">
+        <button class="btn-secondary" id="btnP2Back">← Back</button>
+        <button class="btn-primary"   id="btnP2Done">Done ✓</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════
+       VS SPLASH
+  ═══════════════════════════ -->
+  <div class="page" id="pageVS">
+    <div class="page-inner">
+      <h2 class="vs-headline">GET READY</h2>
+      <div class="vs-arena">
+        <div class="vs-side vs-left">
+          <div class="vs-photo-frame frame-gold">
+            <img id="vsP1Photo" src="" alt="P1"/>
+          </div>
+          <div class="vs-pname gold-text" id="vsP1Name">Player 1</div>
+          <div class="vs-plabel">⚡ X · Yellow</div>
+        </div>
+
+        <div class="vs-divider">
+          <div class="vs-vs-text">VS</div>
+          <div class="vs-emojis" id="vsEmojis"></div>
+        </div>
+
+        <div class="vs-side vs-right">
+          <div class="vs-photo-frame frame-blue">
+            <img id="vsP2Photo" src="" alt="P2"/>
+          </div>
+          <div class="vs-pname blue-text" id="vsP2Name">Player 2</div>
+          <div class="vs-plabel">◎ O · Blue</div>
+        </div>
+      </div>
+
+      <div class="double-btn-row">
+        <button class="btn-secondary" id="btnVSBack">← Back</button>
+        <button class="btn-primary btn-fight" id="btnFight">⚔️ Fight!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════
+       GAME SCREEN
+  ═══════════════════════════ -->
+  <div class="page" id="pageGame">
+    <div class="page-inner page-inner-game">
+
+      <!-- Scoreboard -->
+      <div class="scoreboard">
+        <div class="sb-player sb-left" id="sbP1">
+          <div class="sb-photo-wrap">
+            <img class="sb-photo" id="sbPhoto1" src="" alt="P1"/>
+            <div class="sb-active-ring" id="sbRing1"></div>
+          </div>
+          <div class="sb-details">
+            <div class="sb-name" id="sbName1">Player 1</div>
+            <div class="sb-score-row">
+              <span class="sb-score gold-text" id="sbScore1">0</span>
+              <div class="sb-pips" id="sbPips1"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sb-center">
+          <div class="sb-round" id="sbRound">Round 1</div>
+          <div class="sb-label">Best of 3</div>
+          <div class="sb-dots">
+            <div class="sb-dot" id="dot0"></div>
+            <div class="sb-dot" id="dot1"></div>
+            <div class="sb-dot" id="dot2"></div>
+          </div>
+        </div>
+
+        <div class="sb-player sb-right" id="sbP2">
+          <div class="sb-details sb-details-right">
+            <div class="sb-name" id="sbName2">Player 2</div>
+            <div class="sb-score-row">
+              <div class="sb-pips" id="sbPips2"></div>
+              <span class="sb-score blue-text" id="sbScore2">0</span>
+            </div>
+          </div>
+          <div class="sb-photo-wrap">
+            <img class="sb-photo" id="sbPhoto2" src="" alt="P2"/>
+            <div class="sb-active-ring" id="sbRing2"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Turn indicator -->
+      <div class="turn-strip" id="turnStrip">
+        <img class="turn-face" id="turnFace" src="" alt=""/>
+        <span class="turn-text" id="turnText">Player 1's Turn</span>
+        <span class="turn-marker" id="turnMarker">X</span>
+      </div>
+
+      <!-- THE BOARD -->
+      <div class="board-scene">
+        <div class="board-shadow"></div>
+        <div class="board" id="board">
+          <div class="cell" data-i="0"></div>
+          <div class="cell" data-i="1"></div>
+          <div class="cell" data-i="2"></div>
+          <div class="cell" data-i="3"></div>
+          <div class="cell" data-i="4"></div>
+          <div class="cell" data-i="5"></div>
+          <div class="cell" data-i="6"></div>
+          <div class="cell" data-i="7"></div>
+          <div class="cell" data-i="8"></div>
+        </div>
+      </div>
+
+      <!-- Action row -->
+      <div class="action-row">
+        <button class="btn-action btn-again" id="btnNextRound">🔄 Next Round</button>
+        <button class="btn-action btn-back-menu" id="btnToMenu">← Menu</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════
+       ROUND RESULT MODAL
+  ═══════════════════════════ -->
+  <div class="modal-bg" id="roundModal" style="display:none">
+    <div class="modal">
+      <div class="modal-confetti" id="roundConf"></div>
+      <div class="modal-faces" id="modalFaces"></div>
+      <div class="modal-emoji" id="modalEmoji"></div>
+      <h2 class="modal-title" id="modalTitle">Win!</h2>
+      <p class="modal-sub"   id="modalSub"></p>
+      <div class="modal-btns">
+        <button class="btn-secondary modal-btn-sec" id="roundModalMenu">← Menu</button>
+        <button class="btn-primary"                 id="roundModalNext">Next Round →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════
+       CHAMPION MODAL
+  ═══════════════════════════ -->
+  <div class="modal-bg" id="champModal" style="display:none">
+    <div class="modal modal-champ">
+      <div class="modal-confetti" id="champConf"></div>
+      <div class="champ-trophy">🏆</div>
+      <div class="champ-face-wrap">
+        <img class="champ-face" id="champFace" src="" alt="champ"/>
+        <div class="champ-face-ring"></div>
+      </div>
+      <h2 class="champ-title">CHAMPION</h2>
+      <p  class="champ-pname" id="champPName"></p>
+      <p  class="champ-info"  id="champInfo"></p>
+      <div class="loser-block" id="loserBlock"></div>
+      <div class="modal-btns">
+        <button class="btn-secondary modal-btn-sec" id="champModalMenu">← Menu</button>
+        <button class="btn-primary"                 id="champModalAgain">🔄 Play Again</button>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="burstCanvas"></canvas>
+  <canvas id="shatterCanvas"></canvas>
+  <script src="script.js"></script>
+</body>
+</html>
